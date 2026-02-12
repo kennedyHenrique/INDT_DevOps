@@ -4,4 +4,9 @@ echo "-- Teste"
 
 branch="$(git rev-parse --abbrev-ref HEAD)"
 
+if [ "$branch" = "main" ]; then
+    echo "Nao pode na main"
+    exit 1
+fi
+
 npx lint-staged
